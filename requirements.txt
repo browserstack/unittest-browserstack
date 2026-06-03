@@ -1,3 +1,4 @@
+selenium>=4.0.0
 browserstack-local
 nose
-selenium
+browserstack-sdk @ https://sdk-assets.browserstack.com/python/browserstack_sdk-latest.tar.gz

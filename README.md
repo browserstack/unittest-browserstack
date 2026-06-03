@@ -1,31 +1,52 @@
-# UnitTest-BrowserStack
+# unittest with BrowserStack
 
-A sample to run python unittests over BrowserStack Automate.
+Sample repository to run Python `unittest` + Selenium tests on BrowserStack Automate using the [BrowserStack Python SDK](https://www.browserstack.com/docs/automate/selenium/sdk).
 
-### Install dependencies
+> The legacy capability-based sample (`manager.py`) is still present in this repo. The files below are the recommended, SDK-based way to run on BrowserStack.
 
-Navigate to appropriate directory for testing and then install the dependencies by running
+## Prerequisites
 
-`pip install -r requirements.txt`
+- Python 3.8 or higher (3.9.13 recommended).
+- A BrowserStack account — grab your username and access key from the [Automate dashboard](https://www.browserstack.com/accounts/automate).
 
-### BrowserStack Authentication
+## Setup
 
-Export the environment variables for the username and access key of your BrowserStack account.
-These can be found on the automate accounts page on [BrowserStack](https://www.browserstack.com/accounts/automate)
+Clone this repository:
 
-`export BROWSERSTACK_USERNAME=<browserstack-username>`
+```bash
+git clone https://github.com/browserstack/unittest-browserstack.git
+cd unittest-browserstack
+```
 
-`export BROWSERSTACK_ACCESS_KEY=<browserstack-access-key>`
+Install the dependencies (this includes the BrowserStack SDK):
 
-### Run the tests
+```bash
+pip install -r requirements.txt
+```
 
-- To run series tests, run `python -m unittest manager`
-- To run series tests with local, run `TEST_TYPE=local python -m unittest manager`
-- To run tests with parallel, run `TEST_TYPE=parallel nosetests manager.py -v --processes=4 --process-timeout=600`
-- To run tests with parallel with local, run `TEST_TYPE=parallel,local nosetests manager.py -v --processes=4 --process-timeout=600`
+Set your BrowserStack credentials as environment variables:
 
-------
+```bash
+export BROWSERSTACK_USERNAME=<your-browserstack-username>
+export BROWSERSTACK_ACCESS_KEY=<your-browserstack-access-key>
+```
 
-#### How to specify the capabilities
+Alternatively, edit `browserstack.yml` and replace `YOUR_USERNAME` / `YOUR_ACCESS_KEY` with your credentials.
 
-The [Code Generator](https://www.browserstack.com/automate/python#setting-os-and-browser) can come in very handy when specifying the capabilities especially for mobile devices.
+## Run Sample Test
+
+```bash
+browserstack-sdk python -m unittest tests/bstack_sample_test.py
+```
+
+## Run Local Test
+
+```bash
+browserstack-sdk python -m unittest tests/bstack_local_test.py
+```
+
+## Notes
+
+- View your test runs, sessions, video recordings and logs on the [BrowserStack Automate dashboard](https://automate.browserstack.com/).
+- Platforms, parallelism, BrowserStack Local and observability are all configured in `browserstack.yml` — no changes to your test code are required.
+- The `local` test runs against `http://bs-local.com:45454` through the BrowserStack Local tunnel (`browserstackLocal: true` in `browserstack.yml`).
