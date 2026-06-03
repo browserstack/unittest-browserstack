@@ -36,13 +36,13 @@ Alternatively, edit `browserstack.yml` and replace `YOUR_USERNAME` / `YOUR_ACCES
 ## Run Sample Test
 
 ```bash
-browserstack-sdk python -m unittest tests/bstack_sample_test.py
+browserstack-sdk python bstack_runner.py
 ```
 
 ## Run Local Test
 
 ```bash
-browserstack-sdk python -m unittest tests/bstack_local_test.py
+browserstack-sdk python bstack_runner.py
 ```
 
 ## Notes
